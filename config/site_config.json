@@ -1,0 +1,135 @@
+{
+  "site": {
+    "name": "DevPulse LLM Pricing & FinOps Calculator Studio",
+    "short_name": "LLM FinOps Studio",
+    "tagline": "Zero-Upload LLM API Token Pricing Comparator (GPT-4o/4.1/o3-mini, Claude 4, Gemini 2.5, DeepSeek V3/R1, Llama 4 & Qwen), Prompt Caching & Batch API 50% ROI Simulator, and RAG Context 10K-10M TCO Estimator",
+    "base_url": "https://allengoldon.github.io/llm-pricing-finops-calculator",
+    "repo_url": "https://github.com/allengoldon/llm-pricing-finops-calculator",
+    "author": "DevPulse Labs",
+    "apify_publisher": "devpulse_labs",
+    "apify_profile_url": "https://apify.com/devpulse_labs",
+    "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self'"
+  },
+  "featured_products": [
+    {
+      "id": "llm-api-pricing-context-radar-mcp",
+      "badge": "GitHub MCP · uvx Ready",
+      "title": "LLM API Pricing & Context Radar MCP",
+      "description": "Query live OpenRouter & LiteLLM pricing feeds for 1M-token rates, context limits, capability matrices, 0-100 FinOps value scores, and 10K-call workload forecasts via zero-clone uvx MCP.",
+      "url": "https://github.com/allengoldon/llm-api-pricing-context-radar-mcp",
+      "secondary_url": "https://apify.com/devpulse_labs",
+      "secondary_label": "DevPulse Apify Store →",
+      "cta_label": "Get Pricing Radar MCP →",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "id": "mcp-production-starter-kit",
+      "badge": "Gumroad Kit · $29 / $49",
+      "title": "MCP Server & Guardrail Starter Kit",
+      "description": "5 production Python & TypeScript MCP server templates with SSRF DNS pinning, token-bucket rate limiting, prompt-injection quarantine, and micro-USD budget circuit breakers.",
+      "url": "https://havsoul.gumroad.com/l/mcp-production-starter-kit",
+      "cta_label": "Get MCP Starter Kit ($29/$49) →",
+      "rel": "sponsored noopener noreferrer"
+    },
+    {
+      "id": "devpulse-all-access-bundle",
+      "badge": "All-Access Bundle · $99 / $149",
+      "title": "DevPulse All-Access B2B & MCP Bundle",
+      "description": "Save 60%+ with full source code across flagship B2B kits (MCP Starter Kit, OpsGuard, DevSecOps Evidence Pack, AI GEO Agency Kit) + Unified Audit Runner CLI + Apify MCP bridges.",
+      "url": "https://havsoul.gumroad.com/l/devpulse-all-access-bundle",
+      "cta_label": "Get All-Access Bundle ($99/$149) →",
+      "rel": "sponsored noopener noreferrer"
+    },
+    {
+      "id": "json-schema-zod-studio",
+      "badge": "Free Companion Studio",
+      "title": "DevPulse JSON Schema & Zod Studio",
+      "description": "Convert JSON & YAML to JSON Schema Draft-2020-12, TypeScript, Zod, and Pydantic v2 while benchmarking LLM structured-output token compactness with TOON.",
+      "url": "https://allengoldon.github.io/json-schema-zod-studio/",
+      "cta_label": "Open Schema & TOON Studio →",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "id": "mcp-config-studio",
+      "badge": "Free Companion Studio",
+      "title": "DevPulse MCP Config Studio",
+      "description": "Generate and validate multi-client MCP configurations for Claude Desktop, Cursor, Windsurf, VS Code, and Cline locally without leaking API keys.",
+      "url": "https://allengoldon.github.io/mcp-config-studio/",
+      "cta_label": "Open MCP Config Studio →",
+      "rel": "noopener noreferrer"
+    },
+    {
+      "id": "devpulse-tools-hub",
+      "badge": "Ecosystem Portal",
+      "title": "DevPulse Zero-Upload Tools Hub",
+      "description": "Explore all 13 free privacy-first developer & SRE web suites, 20 zero-clone MCP servers, and Manifest V3 Chrome extensions.",
+      "url": "https://allengoldon.github.io/devpulse-tools/",
+      "cta_label": "Browse All 13 Live Suites →",
+      "rel": "noopener noreferrer"
+    }
+  ],
+  "tools": [
+    {
+      "slug": "llm-model-cost-comparator",
+      "tab_id": "comparator",
+      "default_tab": "comparator",
+      "nav_label": "Model Cost Comparator",
+      "seo_title": "LLM API Token Cost Comparator — GPT-4o, GPT-4.1, o3-mini, Claude 4, Gemini 2.5, DeepSeek, Llama 4 & Qwen",
+      "h1": "Multi-Model LLM API Token Cost Comparator (14 Frontier & Open-Weight Models)",
+      "description": "Compare per-request, 10K-call, and monthly API costs across OpenAI GPT-4o/4.1/o3-mini, Anthropic Claude Sonnet 4/Opus 4/Haiku 3.5, Google Gemini 2.5 Pro/Flash, DeepSeek V3/R1, Llama 4 & Qwen locally.",
+      "intro": "Estimate prompt tokens offline or enter exact token counts, edit per-1M pricing tiers, filter by context window and capabilities, and rank 14 models by FinOps Value Score with connect-src 'none'."
+    },
+    {
+      "slug": "prompt-caching-batch-roi",
+      "tab_id": "caching",
+      "default_tab": "caching",
+      "nav_label": "Caching & Batch ROI",
+      "seo_title": "LLM Prompt Caching Hit-Rate & Batch API 50% Discount ROI Simulator",
+      "h1": "Prompt Caching Hit-Rate & Batch API 50% Discount ROI Simulator",
+      "description": "Simulate Prompt Caching savings across 0%-98% cache hit rates, cache-write multipliers, and Batch API 50% async discounts to compute effective blended token rates and break-even thresholds.",
+      "intro": "Separate shared system/RAG prefix tokens from dynamic user tokens, model cache hit-rates and write multipliers, toggle 50% Batch API discounts, and export an engineering ROI sheet locally."
+    },
+    {
+      "slug": "rag-context-tco-estimator",
+      "tab_id": "rag",
+      "default_tab": "rag",
+      "nav_label": "RAG & 10K-10M TCO",
+      "seo_title": "RAG Context Window Headroom & Monthly 10K-10M Request TCO Estimator (CFO Brief)",
+      "h1": "RAG Context Window & Monthly 10K–10M Request TCO Estimator",
+      "description": "Size RAG system prompts, top-K chunks, and conversation history against model context limits, project monthly/annual TCO from 10K to 10M requests, and export CSV & CFO Markdown Briefs.",
+      "intro": "Calculate exact RAG token budgets (system + top-K chunks + chat history), catch context overflow across 14 models, scale TCO from 10K to 10M requests/month, and download a ready-to-send CFO Markdown Brief."
+    }
+  ],
+  "sister_sites": [
+    {
+      "name": "DevPulse JSON Schema & Zod Studio",
+      "url": "https://allengoldon.github.io/json-schema-zod-studio/",
+      "summary": "Zero-upload JSON & YAML to JSON Schema Draft-2020-12, TypeScript, Zod, Pydantic v2 & TOON token-compactness studio."
+    },
+    {
+      "name": "DevPulse MCP Config Studio",
+      "url": "https://allengoldon.github.io/mcp-config-studio/",
+      "summary": "Zero-upload multi-client MCP Config Generator & JSON Validator for Claude Desktop, Cursor, Windsurf, VS Code & Cline."
+    },
+    {
+      "name": "DevPulse SaaS SLA & Statuspage Studio",
+      "url": "https://allengoldon.github.io/saas-sla-statuspage-studio/",
+      "summary": "Zero-upload 99.0%-99.999% SLA error-budget calculator, MTTR/MTBF postmortem generator & webhook JSON validator."
+    },
+    {
+      "name": "DevPulse n8n Workflow JSON Auditor Studio",
+      "url": "https://allengoldon.github.io/n8n-workflow-json-auditor-studio/",
+      "summary": "Zero-upload n8n node-graph linter, secret scanner, retryOnFail + continueErrorOutput scorer & Apify PPE estimator."
+    },
+    {
+      "name": "DevPulse OpenAPI Diff Studio",
+      "url": "https://allengoldon.github.io/openapi-diff-studio/",
+      "summary": "Zero-upload OpenAPI 3.x, Swagger 2.0, JSON Schema & Webhook payload breaking-change diff checker."
+    },
+    {
+      "name": "DevPulse Tools Hub",
+      "url": "https://allengoldon.github.io/devpulse-tools/",
+      "summary": "Ecosystem portal for all 13 free zero-upload web suites, 20 MCP server repos, and Chrome MV3 productivity extensions."
+    }
+  ]
+}

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;">
+  <title>LLM API Token Cost Comparator — GPT-4o, GPT-4.1, o3-mini, Claude 4, Gemini 2.5, DeepSeek, Llama 4 &amp; Qwen — LLM FinOps Studio</title>
+  <meta name="description" content="Compare per-request, 10K-call, and monthly API costs across OpenAI GPT-4o/4.1/o3-mini, Anthropic Claude Sonnet 4/Opus 4/Haiku 3.5, Google Gemini 2.5 Pro/Flash, DeepSeek V3/R1, Llama 4 &amp; Qwen locally.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://allengoldon.github.io/llm-pricing-finops-calculator/tools/llm-model-cost-comparator/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LLM API Token Cost Comparator — GPT-4o, GPT-4.1, o3-mini, Claude 4, Gemini 2.5, DeepSeek, Llama 4 & Qwen", "url": "https://allengoldon.github.io/llm-pricing-finops-calculator/tools/llm-model-cost-comparator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "description": "Compare per-request, 10K-call, and monthly API costs across OpenAI GPT-4o/4.1/o3-mini, Anthropic Claude Sonnet 4/Opus 4/Haiku 3.5, Google Gemini 2.5 Pro/Flash, DeepSeek V3/R1, Llama 4 & Qwen locally.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body data-tool-page="comparator">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../../" class="brand">
+        <img src="../../assets/icon.svg" alt="DevPulse LLM Pricing and FinOps Calculator Studio icon">
+        <span>LLM FinOps Studio</span>
+        <span class="brand-badge">connect-src 'none'</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../../">FinOps Studio</a>
+        <a href="./" class="active">Cost Comparator</a>
+        <a href="../prompt-caching-batch-roi/">Caching &amp; Batch ROI</a>
+        <a href="../rag-context-tco-estimator/">RAG 10K–10M TCO</a>
+        <a href="../../about/">About</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../contact/">Contact</a>
+        <button id="themeToggleBtn" class="btn btn-sm" type="button">Dark Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+  <section class="hero">
+    <h1>Multi-Model LLM API Token Cost Comparator (14 Frontier &amp; Open-Weight Models)</h1>
+    <p>Estimate prompt tokens offline or enter exact token counts, edit per-1M pricing tiers, filter by context window and capabilities, and rank 14 models by FinOps Value Score with connect-src &#x27;none&#x27;.</p>
+  </section>
+  <section id="finopsWorkbench" class="card" data-default-tab="comparator" aria-label="Interactive LLM Pricing Comparator, Prompt Caching ROI Simulator, and RAG 10K-10M TCO Estimator">
+    <div class="mode-tabs" role="tablist" aria-label="LLM FinOps Studio Modules">
+      <button id="modeTabComparator" class="btn active" type="button">1. Multi-Model Token Cost Comparator</button>
+      <button id="modeTabCaching" class="btn" type="button">2. Prompt Caching &amp; Batch 50% ROI</button>
+      <button id="modeTabRag" class="btn" type="button">3. RAG Context &amp; 10K–10M TCO</button>
+    </div>
+
+    <!-- Panel 1: Multi-Model Token Cost Comparator -->
+    <div id="panelComparator">
+      <div class="toolbar-row">
+        <div class="btn-group" role="group" aria-label="Workload Presets">
+          <span class="muted-small">Workloads:</span>
+          <button id="compPresetRagBtn" class="btn btn-sm" type="button">RAG Support Copilot</button>
+          <button id="compPresetCodeBtn" class="btn btn-sm" type="button">PR Code Review</button>
+          <button id="compPresetBatchBtn" class="btn btn-sm" type="button">Batch ETL (1M)</button>
+          <button id="compPresetLongBtn" class="btn btn-sm" type="button">160K Long-Context</button>
+        </div>
+        <div class="btn-group">
+          <button id="compResetRatesBtn" class="btn btn-sm" type="button">Reset Default Rates</button>
+          <button id="compRunBtn" class="btn btn-primary btn-sm" type="button">Recalculate Costs</button>
+        </div>
+      </div>
+
+      <div id="compErrorAlert" class="error-alert hidden" role="alert"></div>
+
+      <div class="directive-grid">
+        <div class="field-group">
+          <label for="compInputTokens">Input Tokens / Request</label>
+          <input id="compInputTokens" class="text-input mono" type="number" min="0" step="100" value="4500">
+        </div>
+        <div class="field-group">
+          <label for="compOutputTokens">Output Tokens / Request</label>
+          <input id="compOutputTokens" class="text-input mono" type="number" min="0" step="50" value="650">
+        </div>
+        <div class="field-group">
+          <label for="compMonthlyRequests">Monthly Requests</label>
+          <input id="compMonthlyRequests" class="text-input mono" type="number" min="1" step="1000" value="250000">
+        </div>
+        <div class="field-group">
+          <label for="compCacheHitRate">Prompt Cache Hit Rate (%)</label>
+          <input id="compCacheHitRate" class="text-input mono" type="number" min="0" max="98" step="5" value="70">
+        </div>
+        <div class="field-group">
+          <label for="compCacheShare">Cacheable Prefix Share (%)</label>
+          <input id="compCacheShare" class="text-input mono" type="number" min="0" max="100" step="5" value="75">
+        </div>
+        <div class="field-group">
+          <label for="compProviderFilter">Provider Filter</label>
+          <select id="compProviderFilter" class="select-input">
+            <option value="ALL" selected>All Providers (14 Models)</option>
+            <option value="OpenAI">OpenAI (GPT-4o / 4.1 / o3-mini)</option>
+            <option value="Anthropic">Anthropic (Claude 4 / Haiku 3.5)</option>
+            <option value="Google">Google (Gemini 2.5 Pro / Flash)</option>
+            <option value="DeepSeek">DeepSeek (V3 / R1)</option>
+            <option value="Llama">Meta Llama 4 (Maverick / Scout)</option>
+            <option value="Qwen">Qwen (Qwen 3 / Qwen 2.5)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="compMinContextFilter">Min Context Window</label>
+          <select id="compMinContextFilter" class="select-input">
+            <option value="0" selected>Any Context Window</option>
+            <option value="128000">128K+ Tokens</option>
+            <option value="200000">200K+ Tokens</option>
+            <option value="1000000">1M+ Tokens</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="compSortSelect">Sort Ranking</label>
+          <select id="compSortSelect" class="select-input">
+            <option value="monthly_optimized" selected>Lowest Monthly Cost</option>
+            <option value="finops_score">Highest FinOps Value Score</option>
+            <option value="context_window">Largest Context Window</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="check-row">
+        <label><input id="compBatchToggle" type="checkbox"> Apply Batch API 50% Async Discount (where supported)</label>
+        <label><input id="compToolsOnly" type="checkbox"> Require Tool / Function Calling</label>
+        <label><input id="compReasoningOnly" type="checkbox"> Require Reasoning Mode</label>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Cheapest Fitting Model</div>
+          <div id="compCheapestValue" class="kpi-value kpi-success">$0.00</div>
+          <div id="compCheapestSub" class="kpi-sub">Monthly optimized spend</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Top FinOps Value Score</div>
+          <div id="compBestValue" class="kpi-value kpi-accent">0 / 100</div>
+          <div id="compBestSub" class="kpi-sub">Balanced cost + context + tools</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Monthly Routing Spread</div>
+          <div id="compArbitrageValue" class="kpi-value kpi-info">$0.00</div>
+          <div id="compArbitrageSub" class="kpi-sub">Max vs cheapest model delta</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Fitting Models</div>
+          <div id="compCountValue" class="kpi-value kpi-accent">14 / 14</div>
+          <div id="compCountSub" class="kpi-sub">Context headroom verified</div>
+        </div>
+      </div>
+
+      <div class="table-wrap mt-sm">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Model &amp; Context</th>
+              <th>Input $/1M</th>
+              <th>Cached $/1M</th>
+              <th>Output $/1M</th>
+              <th>10K Calls</th>
+              <th>Monthly Spend</th>
+              <th>Fit &amp; Score</th>
+            </tr>
+          </thead>
+          <tbody id="compTableBody"></tbody>
+        </table>
+      </div>
+      <p class="muted-small mt-xs">Reference rates per 1M tokens are editable inline for custom enterprise discounts. Verify live OpenRouter &amp; LiteLLM pricing feeds anytime via <a href="https://github.com/allengoldon/llm-api-pricing-context-radar-mcp" target="_blank" rel="noopener noreferrer">llm-api-pricing-context-radar-mcp</a>.</p>
+
+      <div class="workbench-grid mt-md">
+        <div class="editor-pane">
+          <div class="editor-header">
+            <label class="editor-label" for="compPromptSample">Offline Prompt Token Estimator (Zero-Upload)</label>
+            <button id="compApplyEstTokensBtn" class="btn btn-sm" type="button">Apply to Input Tokens</button>
+          </div>
+          <textarea id="compPromptSample" class="code-textarea compact" spellcheck="false" placeholder="Paste sample system prompt, JSON schema, or RAG context to estimate token count locally..."></textarea>
+          <span id="compTokenEstStat" class="muted-small">0 est. tokens</span>
+        </div>
+        <div class="editor-pane">
+          <div class="editor-header">
+            <span class="editor-label">Comparator Export</span>
+            <div class="btn-group">
+              <button id="compModeCsvBtn" class="btn btn-sm active" type="button">CSV Sheet</button>
+              <button id="compModeMdBtn" class="btn btn-sm" type="button">Markdown Table</button>
+              <button id="compCopyBtn" class="btn btn-sm" type="button">Copy</button>
+              <button id="compDownloadBtn" class="btn btn-primary btn-sm" type="button">Download</button>
+            </div>
+          </div>
+          <textarea id="compOutputArea" class="code-textarea compact output-area" readonly spellcheck="false" aria-label="Comparator CSV or Markdown Export"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Prompt Caching & Batch API 50% ROI Simulator -->
+    <div id="panelCaching" class="hidden">
+      <div class="toolbar-row">
+        <span class="muted-small">Simulate shared system/RAG prefix caching hit-rates, cache-write multipliers, and async Batch API 50% discounts.</span>
+        <button id="cacheRunBtn" class="btn btn-primary btn-sm" type="button">Simulate Caching ROI</button>
+      </div>
+
+      <div id="cacheErrorAlert" class="error-alert hidden" role="alert"></div>
+
+      <div class="directive-grid">
+        <div class="field-group">
+          <label for="cacheModelSelect">Target Model</label>
+          <select id="cacheModelSelect" class="select-input full"></select>
+        </div>
+        <div class="field-group">
+          <label for="cacheRequestsInput">Monthly Requests</label>
+          <input id="cacheRequestsInput" class="text-input mono" type="number" min="1" step="1000" value="250000">
+        </div>
+        <div class="field-group">
+          <label for="cachePrefixInput">Shared Cacheable Prefix (tokens)</label>
+          <input id="cachePrefixInput" class="text-input mono" type="number" min="0" step="100" value="3600">
+        </div>
+        <div class="field-group">
+          <label for="cacheDynamicInput">Dynamic Input Suffix (tokens)</label>
+          <input id="cacheDynamicInput" class="text-input mono" type="number" min="0" step="50" value="900">
+        </div>
+        <div class="field-group">
+          <label for="cacheOutputInput">Output Completion (tokens)</label>
+          <input id="cacheOutputInput" class="text-input mono" type="number" min="0" step="50" value="600">
+        </div>
+        <div class="field-group">
+          <label for="cacheHitRateInput">Cache Hit Rate (%)</label>
+          <input id="cacheHitRateInput" class="text-input mono" type="number" min="0" max="98" step="5" value="75">
+        </div>
+        <div class="field-group">
+          <label for="cacheWriteMultInput">Cache-Write Cost Multiplier (1.0x or 1.25x)</label>
+          <input id="cacheWriteMultInput" class="text-input mono" type="number" min="1.0" max="2.0" step="0.05" value="1.25">
+        </div>
+        <div class="field-group">
+          <label for="cacheBatchShareInput">Async Batch Traffic Share (% at 50% Off)</label>
+          <input id="cacheBatchShareInput" class="text-input mono" type="number" min="0" max="100" step="10" value="50">
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Uncached Baseline / Mo</div>
+          <div id="cacheBaselineValue" class="kpi-value kpi-danger">$0.00</div>
+          <div id="cacheBaselineSub" class="kpi-sub">Standard on-demand</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Optimized Spend / Mo</div>
+          <div id="cacheCombinedValue" class="kpi-value kpi-success">$0.00</div>
+          <div id="cacheCombinedSub" class="kpi-sub">Caching + Batch combined</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Net Monthly Savings</div>
+          <div id="cacheSavingsValue" class="kpi-value kpi-accent">$0.00</div>
+          <div id="cacheSavingsSub" class="kpi-sub">Annualized ROI</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Break-Even Hit Rate</div>
+          <div id="cacheBreakEvenValue" class="kpi-value kpi-info">0.0%</div>
+          <div id="cacheBreakEvenSub" class="kpi-sub">Minimum cache hit threshold</div>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <div>
+          <h2 class="pane-title">Cache Hit-Rate Sensitivity (0%–90%)</h2>
+          <div class="table-wrap mt-xs">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Hit Rate</th>
+                  <th>Caching Only</th>
+                  <th>Caching + Batch</th>
+                  <th>Monthly Savings</th>
+                </tr>
+              </thead>
+              <tbody id="cacheSensitivityBody"></tbody>
+            </table>
+          </div>
+          <h2 class="pane-title mt-md">Cross-Model Caching &amp; Batch Sweep</h2>
+          <div class="table-wrap mt-xs">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Uncached / Mo</th>
+                  <th>Optimized / Mo</th>
+                  <th>Savings</th>
+                </tr>
+              </thead>
+              <tbody id="cacheSweepBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="editor-pane">
+          <div class="editor-header">
+            <span class="editor-label">Caching &amp; Batch ROI Export</span>
+            <div class="btn-group">
+              <button id="cacheModeMdBtn" class="btn btn-sm active" type="button">Markdown Brief</button>
+              <button id="cacheModeCsvBtn" class="btn btn-sm" type="button">CSV Table</button>
+              <button id="cacheCopyBtn" class="btn btn-sm" type="button">Copy</button>
+              <button id="cacheDownloadBtn" class="btn btn-primary btn-sm" type="button">Download</button>
+            </div>
+          </div>
+          <textarea id="cacheOutputArea" class="code-textarea output-area" readonly spellcheck="false" aria-label="Prompt Caching ROI Brief or CSV"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: RAG Context Window & Monthly 10K-10M Request TCO Estimator -->
+    <div id="panelRag" class="hidden">
+      <div class="toolbar-row">
+        <div class="btn-group" role="group" aria-label="Monthly Volume Quick Tiers">
+          <span class="muted-small">Monthly Volume:</span>
+          <button id="ragVol10kBtn" class="btn btn-sm" type="button">10K</button>
+          <button id="ragVol100kBtn" class="btn btn-sm" type="button">100K</button>
+          <button id="ragVol1mBtn" class="btn btn-sm" type="button">1M</button>
+          <button id="ragVol10mBtn" class="btn btn-sm" type="button">10M</button>
+        </div>
+        <button id="ragRunBtn" class="btn btn-primary btn-sm" type="button">Calculate RAG TCO &amp; CFO Brief</button>
+      </div>
+
+      <div id="ragErrorAlert" class="error-alert hidden" role="alert"></div>
+
+      <div class="directive-grid">
+        <div class="field-group">
+          <label for="ragModelSelect">RAG Model</label>
+          <select id="ragModelSelect" class="select-input full"></select>
+        </div>
+        <div class="field-group">
+          <label for="ragSystemTokens">System + Tool Schemas (tokens)</label>
+          <input id="ragSystemTokens" class="text-input mono" type="number" min="0" step="100" value="1400">
+        </div>
+        <div class="field-group">
+          <label for="ragTopK">Retrieved Top-K Chunks</label>
+          <input id="ragTopK" class="text-input mono" type="number" min="0" step="1" value="8">
+        </div>
+        <div class="field-group">
+          <label for="ragChunkSize">Tokens / Chunk</label>
+          <input id="ragChunkSize" class="text-input mono" type="number" min="0" step="50" value="550">
+        </div>
+        <div class="field-group">
+          <label for="ragHistoryTurns">Chat History Turns</label>
+          <input id="ragHistoryTurns" class="text-input mono" type="number" min="0" step="1" value="4">
+        </div>
+        <div class="field-group">
+          <label for="ragTurnTokens">Tokens / Turn</label>
+          <input id="ragTurnTokens" class="text-input mono" type="number" min="0" step="50" value="250">
+        </div>
+        <div class="field-group">
+          <label for="ragQueryTokens">User Query (tokens)</label>
+          <input id="ragQueryTokens" class="text-input mono" type="number" min="0" step="20" value="180">
+        </div>
+        <div class="field-group">
+          <label for="ragOutputTokens">Expected Output (tokens)</label>
+          <input id="ragOutputTokens" class="text-input mono" type="number" min="0" step="50" value="550">
+        </div>
+        <div class="field-group">
+          <label for="ragMonthlyRequests">Target Monthly Requests (10K–10M)</label>
+          <input id="ragMonthlyRequests" class="text-input mono" type="number" min="1000" max="100000000" step="10000" value="1000000">
+        </div>
+        <div class="field-group">
+          <label for="ragRetryPct">Retry / Guardrail Overhead (%)</label>
+          <input id="ragRetryPct" class="text-input mono" type="number" min="0" max="100" step="1" value="5">
+        </div>
+        <div class="field-group">
+          <label for="ragCacheHitPct">System Prefix Cache Hit Rate (%)</label>
+          <input id="ragCacheHitPct" class="text-input mono" type="number" min="0" max="98" step="5" value="65">
+        </div>
+        <div class="field-group">
+          <label for="ragBatchPct">Async Batch Share (%) &amp; Infra ($/mo)</label>
+          <div class="btn-group">
+            <input id="ragBatchPct" class="text-input mono" type="number" min="0" max="100" step="5" value="25" aria-label="Batch Share Percent">
+            <input id="ragInfraUsd" class="text-input mono" type="number" min="0" step="25" value="150" aria-label="Monthly Vector Infra USD">
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Tokens / RAG Request</div>
+          <div id="ragTotalTokensValue" class="kpi-value kpi-accent">7,530</div>
+          <div id="ragTotalTokensSub" class="kpi-sub">6,980 in + 550 out</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Context Window Usage</div>
+          <div id="ragUtilValue" class="kpi-value kpi-success">0.7% (OPTIMAL)</div>
+          <div id="ragUtilSub" class="kpi-sub">Headroom verified</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Monthly All-In TCO</div>
+          <div id="ragMonthlyTcoValue" class="kpi-value kpi-info">$0.00</div>
+          <div id="ragMonthlyTcoSub" class="kpi-sub">API + Vector/Gateway Infra</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Annualized TCO</div>
+          <div id="ragAnnualTcoValue" class="kpi-value kpi-accent">$0.00</div>
+          <div id="ragAnnualTcoSub" class="kpi-sub">Cost per 1K requests</div>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <div>
+          <h2 class="pane-title">10K to 10M Monthly Request Scale Curve</h2>
+          <div class="table-wrap mt-xs">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Volume</th>
+                  <th>Uncached API</th>
+                  <th>Optimized API</th>
+                  <th>All-In Monthly TCO</th>
+                  <th>Annual TCO</th>
+                </tr>
+              </thead>
+              <tbody id="ragScaleBody"></tbody>
+            </table>
+          </div>
+          <h2 class="pane-title mt-md">Cross-Model Context Fit &amp; Monthly TCO</h2>
+          <div class="table-wrap mt-xs">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Context Usage</th>
+                  <th>Status</th>
+                  <th>Monthly TCO</th>
+                </tr>
+              </thead>
+              <tbody id="ragFitBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="editor-pane">
+          <div class="editor-header">
+            <span class="editor-label">CFO Markdown Brief &amp; CSV Budget Export</span>
+            <div class="btn-group">
+              <button id="ragModeCfoBtn" class="btn btn-sm active" type="button">CFO Markdown Brief</button>
+              <button id="ragModeCsvBtn" class="btn btn-sm" type="button">CSV 10K–10M Sheet</button>
+              <button id="ragCopyBtn" class="btn btn-sm" type="button">Copy</button>
+              <button id="ragDownloadBtn" class="btn btn-primary btn-sm" type="button">Download</button>
+            </div>
+          </div>
+          <textarea id="ragOutputArea" class="code-textarea output-area" readonly spellcheck="false" aria-label="CFO Markdown Brief or 10K-10M TCO CSV"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section aria-label="Live LLM Pricing MCP, Companion Studios and Production Kits">
+    <h2 class="section-heading">Connect Live OpenRouter/LiteLLM Pricing Radar MCP &amp; Guardrail Tooling</h2>
+    <div class="grid-3">
+      <article class="cta-card">
+        <div>
+          <span class="pill">GitHub MCP · uvx Ready</span>
+          <h3>LLM API Pricing &amp; Context Radar MCP</h3>
+          <p>Query live OpenRouter &amp; LiteLLM pricing feeds for 1M-token rates, context limits, capability matrices, 0-100 FinOps value scores, and 10K-call workload forecasts via zero-clone uvx MCP.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary btn-sm" href="https://github.com/allengoldon/llm-api-pricing-context-radar-mcp" target="_blank" rel="noopener noreferrer">Get Pricing Radar MCP →</a>
+          <a class="btn btn-sm" href="https://apify.com/devpulse_labs" target="_blank" rel="noopener noreferrer">DevPulse Apify Store →</a>
+        </div>
+      </article>
+      <article class="cta-card">
+        <div>
+          <span class="pill">Gumroad Kit · $29 / $49</span>
+          <h3>MCP Server &amp; Guardrail Starter Kit</h3>
+          <p>5 production Python &amp; TypeScript MCP server templates with SSRF DNS pinning, token-bucket rate limiting, prompt-injection quarantine, and micro-USD budget circuit breakers.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary btn-sm" href="https://havsoul.gumroad.com/l/mcp-production-starter-kit" target="_blank" rel="sponsored noopener noreferrer">Get MCP Starter Kit ($29/$49) →</a>
+          
+        </div>
+      </article>
+      <article class="cta-card">
+        <div>
+          <span class="pill">All-Access Bundle · $99 / $149</span>
+          <h3>DevPulse All-Access B2B &amp; MCP Bundle</h3>
+          <p>Save 60%+ with full source code across flagship B2B kits (MCP Starter Kit, OpsGuard, DevSecOps Evidence Pack, AI GEO Agency Kit) + Unified Audit Runner CLI + Apify MCP bridges.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary btn-sm" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">Get All-Access Bundle ($99/$149) →</a>
+          
+        </div>
+      </article>
+      <article class="cta-card">
+        <div>
+          <span class="pill">Free Companion Studio</span>
+          <h3>DevPulse JSON Schema &amp; Zod Studio</h3>
+          <p>Convert JSON &amp; YAML to JSON Schema Draft-2020-12, TypeScript, Zod, and Pydantic v2 while benchmarking LLM structured-output token compactness with TOON.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary btn-sm" href="https://allengoldon.github.io/json-schema-zod-studio/" target="_blank" rel="noopener noreferrer">Open Schema &amp; TOON Studio →</a>
+          
+        </div>
+      </article>
+      <article class="cta-card">
+        <div>
+          <span class="pill">Free Companion Studio</span>
+          <h3>DevPulse MCP Config Studio</h3>
+          <p>Generate and validate multi-client MCP configurations for Claude Desktop, Cursor, Windsurf, VS Code, and Cline locally without leaking API keys.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary btn-sm" href="https://allengoldon.github.io/mcp-config-studio/" target="_blank" rel="noopener noreferrer">Open MCP Config Studio →</a>
+          
+        </div>
+      </article>
+      <article class="cta-card">
+        <div>
+          <span class="pill">Ecosystem Portal</span>
+          <h3>DevPulse Zero-Upload Tools Hub</h3>
+          <p>Explore all 13 free privacy-first developer &amp; SRE web suites, 20 zero-clone MCP servers, and Manifest V3 Chrome extensions.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary btn-sm" href="https://allengoldon.github.io/devpulse-tools/" target="_blank" rel="noopener noreferrer">Browse All 13 Live Suites →</a>
+          
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="card" aria-label="LLM FinOps Cost Optimization Playbook">
+    <h2 class="pane-title">LLM FinOps Optimization Playbook &amp; Companion Architecture</h2>
+    <p class="muted-small">All token math, prompt caching ROI curves, and CFO TCO models execute locally in browser memory with <code>connect-src 'none'</code>.</p>
+    <div class="table-wrap mt-sm">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>FinOps Lever</th>
+            <th>Engineering Mechanism</th>
+            <th>Typical Cost Impact</th>
+            <th>Companion Tool / Kit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Model Routing Arbitrage</strong></td>
+            <td>Route extraction &amp; classification to Flash/DeepSeek/Qwen; reserve Opus/Pro for hard reasoning</td>
+            <td>60%–92% spend reduction</td>
+            <td><a href="https://github.com/allengoldon/llm-api-pricing-context-radar-mcp" target="_blank" rel="noopener noreferrer">LLM Pricing &amp; Context Radar MCP</a></td>
+          </tr>
+          <tr>
+            <td><strong>Prompt Caching + Batch 50%</strong></td>
+            <td>Pin static system prompts/schemas at prefix start + route async jobs to 24h Batch endpoints</td>
+            <td>50%–85% input reduction</td>
+            <td><a href="https://havsoul.gumroad.com/l/mcp-production-starter-kit" target="_blank" rel="sponsored noopener noreferrer">MCP Production Starter Kit ($29/$49)</a></td>
+          </tr>
+          <tr>
+            <td><strong>Structured Schema &amp; TOON</strong></td>
+            <td>Trim verbose JSON payloads and enforce compact schemas before inference</td>
+            <td>25%–45% token reduction</td>
+            <td><a href="https://allengoldon.github.io/json-schema-zod-studio/" target="_blank" rel="noopener noreferrer">JSON Schema &amp; Zod Studio</a></td>
+          </tr>
+          <tr>
+            <td><strong>MCP Governance &amp; Caps</strong></td>
+            <td>Wire zero-leak MCP configs + micro-USD budget circuit breakers across engineering teams</td>
+            <td>Zero runaway API bills</td>
+            <td><a href="https://allengoldon.github.io/mcp-config-studio/" target="_blank" rel="noopener noreferrer">MCP Config Studio</a> · <a href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">All-Access ($99/$149)</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Built by <strong>DevPulse Labs</strong> · Strict CSP <code>default-src 'none'; connect-src 'none'</code> · Zero uploads, zero tracking.</span>
+      <div class="btn-group">
+        <a href="../../privacy/">Zero-Upload Privacy</a>
+        <a href="https://github.com/allengoldon/llm-api-pricing-context-radar-mcp" target="_blank" rel="noopener noreferrer">Pricing Radar MCP</a>
+        <a href="https://allengoldon.github.io/json-schema-zod-studio/" target="_blank" rel="noopener noreferrer">JSON Schema &amp; Zod</a>
+        <a href="https://allengoldon.github.io/mcp-config-studio/" target="_blank" rel="noopener noreferrer">MCP Config Studio</a>
+        <a href="https://havsoul.gumroad.com/l/mcp-production-starter-kit" target="_blank" rel="sponsored noopener noreferrer">MCP Starter Kit ($29/$49)</a>
+        <a href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="sponsored noopener noreferrer">All-Access ($99/$149)</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastMsg" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="../../assets/finops-engine.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# DevPulse LLM Pricing & FinOps Calculator Studio
+
+> Zero-Upload LLM API Token Pricing Comparator (GPT-4o/4.1/o3-mini, Claude 4, Gemini 2.5, DeepSeek V3/R1, Llama 4 & Qwen), Prompt Caching & Batch API 50% ROI Simulator, and RAG Context 10K-10M TCO Estimator. 100% browser-local execution with strict default-src 'none'; connect-src 'none' CSP.
+
+## Interactive Zero-Upload LLM FinOps Calculators
+
+- [Multi-Model Token Cost Comparator](https://allengoldon.github.io/llm-pricing-finops-calculator/tools/llm-model-cost-comparator/): Compare GPT-4o, GPT-4.1, o3-mini, Claude Sonnet 4/Opus 4/Haiku 3.5, Gemini 2.5 Pro/Flash, DeepSeek V3/R1, Llama 4 & Qwen with offline token estimation and editable 1M-token rates.
+- [Prompt Caching Hit-Rate & Batch API 50% ROI Simulator](https://allengoldon.github.io/llm-pricing-finops-calculator/tools/prompt-caching-batch-roi/): Model cache hit rates (0%-98%), cache-write multipliers, break-even thresholds, and 50% async Batch API discounts.
+- [RAG Context Window & Monthly 10K-10M TCO Estimator](https://allengoldon.github.io/llm-pricing-finops-calculator/tools/rag-context-tco-estimator/): Size RAG prompts + top-K chunks + chat history against context limits and export 10K-10M TCO CSVs and CFO Markdown Briefs.
+
+## Live Pricing Radar MCP, Companion Studios & Production Kits
+
+- [LLM API Pricing & Context Radar MCP](https://github.com/allengoldon/llm-api-pricing-context-radar-mcp): Query live OpenRouter & LiteLLM pricing feeds, capability matrices, 0-100 FinOps value scores, and 10K-call forecasts via zero-clone uvx MCP.
+- [DevPulse JSON Schema & Zod Studio](https://allengoldon.github.io/json-schema-zod-studio/): Convert JSON/YAML to JSON Schema Draft-2020-12, TypeScript, Zod, Pydantic v2 & benchmark TOON token compactness.
+- [DevPulse MCP Config Studio](https://allengoldon.github.io/mcp-config-studio/): Generate and validate multi-client MCP JSON configurations for Claude Desktop, Cursor, Windsurf, VS Code & Cline.
+- [MCP Server & Guardrail Production Starter Kit ($29/$49)](https://havsoul.gumroad.com/l/mcp-production-starter-kit): Python & TypeScript MCP templates with SSRF defense, rate limits, and micro-USD budget circuit breakers.
+- [DevPulse All-Access B2B & MCP Bundle ($99/$149)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle): Full source code across flagship B2B kits + Unified Audit Runner + Apify MCP bridges.

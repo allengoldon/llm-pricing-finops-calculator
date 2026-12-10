@@ -1,0 +1,17 @@
+{
+  "name": "DevPulse LLM Pricing & FinOps Calculator Studio",
+  "short_name": "LLM FinOps Studio",
+  "description": "Zero-Upload LLM API Token Pricing Comparator (GPT-4o/4.1/o3-mini, Claude 4, Gemini 2.5, DeepSeek V3/R1, Llama 4 & Qwen), Prompt Caching & Batch API 50% ROI Simulator, and RAG Context 10K-10M TCO Estimator",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
