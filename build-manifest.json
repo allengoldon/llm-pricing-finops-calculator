@@ -1,27 +1,27 @@
 {
   "name": "DevPulse LLM Pricing & FinOps Calculator Studio",
   "base_url": "https://allengoldon.github.io/llm-pricing-finops-calculator",
-  "built_at": "2026-12-19T02:34:00.175510+00:00",
+  "built_at": "2026-12-25T01:36:35.220638+00:00",
   "page_count": 8,
   "file_count": 18,
   "files": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "404.html": "16b0c4296cde98f73737bf882fed22ea597531f9e45b6c8b0d450b3d7c66f610",
+    "404.html": "2484a6563a2a954096356797190b4ee34dcb220ff862716d98cc524739b476cf",
     "_headers": "1741f48cb98ce9632157839de1f3fa155465c980bf28323c06739db4b3685da9",
-    "about/index.html": "67a6f8a30a52c3fe4317590d840757729b933ebca2c21daa8464c8c04f77a778",
+    "about/index.html": "19b9c5b132bd7ddc1c9462dc73bfbce9ba7f27b19e0a4a7bbe3c438bdf2d8c5e",
     "assets/app.js": "ba73b9ce1d6faa1f002639f6224b3e5ac75db1b7119ff559f3f83d1aa6679d6f",
     "assets/finops-engine.js": "2e14e4310b13f3800b0ad09b6ce30bfb1f29bb8fa3be3fb0468b55a47b3cef98",
     "assets/icon.svg": "874b10a7249fb37c447a62017bcac38540f8024a1b5aee0b3a5bcadf2394f564",
     "assets/styles.css": "c1ec86fd35f78f1014c94b2455aa87febee1a63f3474217c98db06d82294fd3a",
-    "contact/index.html": "a85f8d7276fd4e95899c196c42957c7437034601baa479a10bff44db292f9d69",
-    "index.html": "a60c477867783640a8f588b421aa071f5618f29428c1e5d43a681d2b0a17d629",
+    "contact/index.html": "417a8cbc7318d8c8ef30ec0ed36b2fd30e3660a910a75c3bb889e568d706c5e7",
+    "index.html": "992beffba0d10024b700cd08a8da2337868379b9e708d028ba19a9975a9dc2da",
     "llms.txt": "f7c8de4ae818801efe199643851d6ee30dce885aa62d63a5b2f5d82947d10fe1",
     "manifest.webmanifest": "8c8cf1ac6a77f9a61a74404dd5d549dcf125d976ef9e69c0165d2f14c571a7f9",
-    "privacy/index.html": "43b54c986b37d7c9425489b720d26c50420d4a57c73c32e98064c2773971555c",
+    "privacy/index.html": "9ad4000be33a84a939824e26414c5b4d9991dd5b674986112cdb1c521b47169d",
     "robots.txt": "e9d5288a4d21c889bbb88200e9170c8011e633a6b08ee875cdfdada091b43f5f",
     "sitemap.xml": "03252178acd5564eda82b783cd6e254182a6fef14f5b36a6edf19f6c93837319",
-    "tools/llm-model-cost-comparator/index.html": "ae815dab8867148f4e338de3a8cb60c1f4e9426640a080493da405fe7d848ee6",
-    "tools/prompt-caching-batch-roi/index.html": "4198758395c7e24f68d8b0a713b995ecefdee9c6ad3ca98191845b22e7b4f3d9",
-    "tools/rag-context-tco-estimator/index.html": "f7684e9c6b9401b224f0b71a6d0e095befcf640f8f235141195539a5332b0839"
+    "tools/llm-model-cost-comparator/index.html": "c6c40beeb6d7d5d50be5ac0f4f0ce868eedea2c1b568ece9f405e866a6a68fc6",
+    "tools/prompt-caching-batch-roi/index.html": "56bf39df5bfac73858be7e52f4b72518f43f5574049a30253907d20e17579d3f",
+    "tools/rag-context-tco-estimator/index.html": "4f73228ccf73184ba5ec23675ad0f3e3c98c8a96f72dec696133b1fbfdb12b7d"
   }
 }
